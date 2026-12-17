@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de precio y margen · Estudio Svart</title>
+  <meta name="description" content="Calcula a cuánto vender un producto para ganar lo que quieres, con el IVA de Chile y la comisión del medio de pago descontados.">
+  <style>
+:root { --tinta:#000; --papel:#F6EEE3; --claro:#F6EEE3; --azul:#2B00FF; --naranjo:#FF4200; --naranjo-txt:#C23200; --linea:#d9d0c4; --tenue:#6e6a64;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace; --e1:8px; --e2:16px; --e3:24px; --e4:40px; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: var(--papel); padding: clamp(24px, 5vw, 64px) 24px; }
+main { max-width: 980px; margin: 0 auto; }
+h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1; letter-spacing: -.03em; }
+h1 span { color: var(--azul); }
+.intro { margin-top: var(--e2); max-width: 620px; font-size: 18px; }
+.etiqueta { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.app { display: grid; gap: 1px; margin-top: var(--e4); background: var(--linea); border: 1px solid var(--linea); }
+@media (min-width: 860px) { .app { grid-template-columns: 1.2fr 1fr; } }
+.app-campos { display: grid; gap: var(--e3); padding: var(--e3); background: var(--papel); }
+.app fieldset { border: 0; padding: 0; display: grid; gap: var(--e2); }
+.app legend { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--naranjo-txt); margin-bottom: var(--e1); }
+.app-campo { position: relative; display: grid; gap: 6px; }
+.app-campo label { font-size: 14px; }
+.app-campo input { width: 100%; min-height: 52px; padding: 0 44px 0 var(--e2); font: inherit; font-size: 18px; background: #fff; border: 1px solid var(--linea); text-align: right; }
+.app-campo input:focus { outline: 2px solid var(--azul); outline-offset: 1px; }
+.app-campo span { position: absolute; right: var(--e2); bottom: 15px; font-family: var(--mono); color: var(--tenue); }
+.app-iva { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.app-iva input { width: 22px; height: 22px; accent-color: var(--azul); }
+.app-resultado { display: grid; align-content: start; gap: var(--e1); padding: var(--e3); background: var(--tinta); color: var(--claro); }
+.app-resultado .etiqueta { color: #A3A19C; }
+.app-precio { font-size: clamp(48px, 12vw, 80px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.app-resultado dl { display: grid; margin: var(--e2) 0 0; border-top: 1px solid rgba(246,238,227,.2); }
+.app-resultado dl div { display: flex; justify-content: space-between; gap: var(--e2); padding: 12px 0; border-bottom: 1px solid rgba(246,238,227,.2); }
+.app-resultado dt { font-size: 15px; color: #CFC7BB; }
+.app-resultado dd { margin: 0; font-family: var(--mono); font-size: 16px; }
+.app-aviso { min-height: 20px; margin-top: var(--e1); font-family: var(--mono); font-size: 13px; color: var(--naranjo); }
+.pie { margin-top: var(--e4); font-size: 14px; color: var(--tenue); }
+.pie a { color: var(--tinta); }
+</style>
+</head>
+<body>
+<main>
+  <p class="etiqueta">Estudio Svart · recurso gratis</p>
+  <h1>¿A cuánto <span>lo vendo?</span></h1>
+  <p class="intro">Pon lo que te cuesta cada unidad y el margen que quieres. Te dice a cuánto ponerlo en la tienda, con el IVA (19 %) y la comisión del medio de pago ya descontados.</p>
+<div class="app" data-app="calculadora-precio">
+  <div class="app-campos">
+    <fieldset>
+      <legend>Lo que te cuesta cada unidad</legend>
+      <div class="app-campo"><label for="c-producto">Producto o materiales</label><input id="c-producto" data-n="producto" inputmode="numeric" autocomplete="off" value="4.500"><span>$</span></div>
+      <div class="app-campo"><label for="c-obra">Mano de obra</label><input id="c-obra" data-n="obra" inputmode="numeric" autocomplete="off" value="2.000"><span>$</span></div>
+      <div class="app-campo"><label for="c-empaque">Empaque y etiqueta</label><input id="c-empaque" data-n="empaque" inputmode="numeric" autocomplete="off" value="600"><span>$</span></div>
+      <div class="app-campo"><label for="c-envio">Envío que pagas tú</label><input id="c-envio" data-n="envio" inputmode="numeric" autocomplete="off" value="0"><span>$</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Lo que te descuentan y lo que quieres ganar</legend>
+      <div class="app-campo"><label for="c-comision">Comisión del medio de pago</label><input id="c-comision" data-n="comision" inputmode="decimal" autocomplete="off" value="3,5"><span>%</span></div>
+      <div class="app-campo"><label for="c-margen">Margen que quieres ganar</label><input id="c-margen" data-n="margen" inputmode="decimal" autocomplete="off" value="40"><span>%</span></div>
+      <label class="app-iva"><input type="checkbox" data-n="iva" checked> Mi precio incluye IVA (19 %)</label>
+    </fieldset>
+  </div>
+  <div class="app-resultado" data-resultado aria-live="polite">
+    <p class="etiqueta">Ponlo en la tienda a</p>
+    <p class="app-precio" data-r="redondeado">$15.990</p>
+    <dl>
+      <div><dt>Te queda por venta</dt><dd data-r="queda">$5.777</dd></div>
+      <div><dt>Margen real</dt><dd data-r="margen">43,0 %</dd></div>
+      <div><dt>Precio exacto</dt><dd data-r="sugerido">$15.132</dd></div>
+      <div><dt>Bajo esto pierdes</dt><dd data-r="minimo">$8.816</dd></div>
+    </dl>
+    <p class="app-aviso" data-aviso></p>
+  </div>
+</div>
+
+  <p class="pie">Hecho por <a href="https://estudiosvart.com">Estudio Svart</a>. La versión en Excel para todo tu catálogo está gratis en <a href="https://estudiosvart.com/recursos/calculadora-precio/">estudiosvart.com/recursos</a>.</p>
+</main>
+<script>
+// Calculadora de precio y margen: las mismas fórmulas de la planilla, probadas en Google Sheets.
+(() => {
+  const app = document.querySelector('[data-app="calculadora-precio"]');
+  if (!app) return;
+  const $ = (s) => app.querySelector(s);
+  const campos = [...app.querySelectorAll('[data-n]')];
+  const GUARDADO = 'svart-calc-datos';
+  const pesos = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+  const pct = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  // Plata: solo dígitos ("4.500" = 4500). Porcentaje: acepta "3,5" y "3.5".
+  const numero = (input) => {
+    if (input.type === 'checkbox') return input.checked;
+    const v = input.value.trim();
+    const limpio = input.inputMode === 'decimal' ? (v.includes(',') ? v.replace(/\./g, '').replace(',', '.') : v) : v.replace(/\D/g, '');
+    const n = parseFloat(limpio.replace(/[^\d.]/g, ''));
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  };
+
+  // Bajo $10.000 termina en 90 (790, 4.490); desde ahí, en 990 (15.990). Siempre hacia arriba.
+  const redondear = (p) => (p < 10000 ? Math.ceil((p + 10) / 100) * 100 : Math.ceil((p + 10) / 1000) * 1000) - 10;
+
+  /** Precio con IVA y comisión: la comisión se cobra sobre el total y el margen es sobre el precio sin IVA. */
+  const calcular = (d) => {
+    const f = d.iva ? 1.19 : 1;
+    const c = d.comision / 100;
+    const m = d.margen / 100;
+    const costo = d.producto + d.obra + d.empaque + d.envio;
+    const baseMin = 1 / f - c;
+    const baseSug = (1 - m) / f - c;
+    if (costo <= 0) return { error: 'Pon cuánto te cuesta cada unidad.' };
+    if (baseMin <= 0) return { error: 'Revisa la comisión: es demasiado alta.' };
+    if (baseSug <= 0) return { error: 'Ese margen no se puede: bájalo.' };
+    const sugerido = costo / baseSug;
+    const redondeado = redondear(sugerido);
+    const queda = redondeado / f - redondeado * c - costo;
+    return { minimo: costo / baseMin, sugerido, redondeado, queda, margen: queda / (redondeado / f) };
+  };
+
+  const pintar = () => {
+    const d = Object.fromEntries(campos.map((i) => [i.dataset.n, numero(i)]));
+    const r = calcular(d);
+    $('[data-resultado]').classList.toggle('con-error', Boolean(r.error));
+    $('[data-aviso]').textContent = r.error || '';
+    if (r.error) {
+      app.querySelectorAll('[data-r]').forEach((el) => { el.textContent = '—'; });
+      return;
+    }
+    $('[data-r="redondeado"]').textContent = pesos.format(r.redondeado);
+    $('[data-r="queda"]').textContent = pesos.format(r.queda);
+    $('[data-r="margen"]').textContent = `${pct.format(r.margen * 100)} %`;
+    $('[data-r="sugerido"]').textContent = pesos.format(r.sugerido);
+    $('[data-r="minimo"]').textContent = pesos.format(r.minimo);
+  };
+
+  const guardar = () => {
+    try {
+      localStorage.setItem(GUARDADO, JSON.stringify(Object.fromEntries(
+        campos.map((i) => [i.dataset.n, i.type === 'checkbox' ? i.checked : i.value]))));
+    } catch { /* sin almacenamiento (archivo local o modo privado): calcula igual */ }
+  };
+  try {
+    const previo = JSON.parse(localStorage.getItem(GUARDADO) || 'null') || {};
+    campos.forEach((i) => { if (i.dataset.n in previo) i[i.type === 'checkbox' ? 'checked' : 'value'] = previo[i.dataset.n]; });
+  } catch { /* datos viejos ilegibles: se parte de los ejemplos */ }
+
+
+  // Miles con punto mientras se escribe, sin que el cursor salte al final.
+  const conPuntos = (i) => {
+    const digitosAntes = i.value.slice(0, i.selectionStart ?? i.value.length).replace(/\D/g, '').length;
+    i.value = i.value.replace(/\D/g, '') === '' ? '' : new Intl.NumberFormat('es-CL').format(numero(i));
+    let pos = 0;
+    for (let vistos = 0; pos < i.value.length && vistos < digitosAntes; pos++) if (/\d/.test(i.value[pos])) vistos++;
+    i.setSelectionRange(pos, pos);
+  };
+
+  app.addEventListener('input', (e) => {
+    const i = e.target;
+    if (i.inputMode === 'numeric') conPuntos(i);
+    guardar();
+    pintar();
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>
