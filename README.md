@@ -2,7 +2,7 @@
 
 ¿A cuánto lo vendo? Pones lo que te cuesta cada unidad y el margen que quieres ganar, y te dice a cuánto ponerlo en la tienda, con el IVA de Chile (19 %) y la comisión del medio de pago ya descontados. También te dice cuánto te queda por venta y bajo qué precio pierdes plata.
 
-**Úsala en línea:** [estudiosvart.github.io/calculadora-precio](https://estudiosvart.github.io/calculadora-precio/)
+**Úsala en línea:** [estudiosvart.com/recursos/calculadora-precio](https://estudiosvart.com/recursos/calculadora-precio/)
 
 ## Cómo funciona
 
